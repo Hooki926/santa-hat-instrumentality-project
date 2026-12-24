@@ -1,4 +1,4 @@
-use crate::locate::Hat;
+use crate::art::Hat;
 use std::hash::{BuildHasher, RandomState};
 use tiny_skia::PixmapMut;
 
@@ -132,11 +132,13 @@ pub fn flakes(
     })
 }
 
+#[cfg_attr(not(target_os = "windows"), allow(dead_code))]
 #[derive(Default)]
 pub struct Snow {
     saved: Vec<(usize, [u8; 4])>,
 }
 
+#[cfg_attr(not(target_os = "windows"), allow(dead_code))]
 impl Snow {
     pub fn restore(&mut self, canvas: &mut PixmapMut<'_>) {
         let pixels = canvas.data_mut();

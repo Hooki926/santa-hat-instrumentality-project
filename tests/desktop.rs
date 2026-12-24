@@ -1,3 +1,4 @@
+#![cfg(target_os = "windows")]
 use std::{process::Command, thread::sleep, time::Duration};
 use windows::{
     Win32::{Foundation::*, Graphics::Gdi::*, UI::WindowsAndMessaging::*},

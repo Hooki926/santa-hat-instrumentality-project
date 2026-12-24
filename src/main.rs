@@ -1,6 +1,17 @@
 #![windows_subsystem = "windows"]
 #![allow(unsafe_op_in_unsafe_fn)]
+mod art;
+mod effects;
+mod festive;
+mod fit;
+mod i18n;
+
+#[cfg(target_os = "macos")]
+mod macos;
+
+#[cfg(target_os = "windows")]
 use std::{cell::RefCell, collections::HashMap, sync::mpsc, time::Duration};
+#[cfg(target_os = "windows")]
 use windows::{
     Win32::{
         Foundation::*,
@@ -10,20 +21,26 @@ use windows::{
     },
     core::*,
 };
+#[cfg(target_os = "windows")]
 mod compositor;
-mod effects;
-mod festive;
-mod fit;
+#[cfg(target_os = "windows")]
 mod flight;
-mod i18n;
+#[cfg(target_os = "windows")]
 use i18n::{Msg as M, t};
+#[cfg(target_os = "windows")]
 mod locate;
+#[cfg(target_os = "windows")]
 mod paint;
+#[cfg(target_os = "windows")]
 mod panel;
+#[cfg(target_os = "windows")]
 mod tray;
+#[cfg(target_os = "windows")]
 mod update;
 
+#[cfg(target_os = "windows")]
 use locate::Frame;
+#[cfg(target_os = "windows")]
 #[derive(Default)]
 struct App {
     button: HWND,
@@ -48,12 +65,16 @@ struct App {
     rx: Option<mpsc::Receiver<Frame>>,
     status: String,
 }
+#[cfg(target_os = "windows")]
 thread_local! {static APP:RefCell<App>=RefCell::default();}
+#[cfg(target_os = "windows")]
 const CLASS: PCWSTR = w!("ChristmasHat.Control");
 
 // Explorer raises its taskbar when the pointer enters it. Respond on the
 // UI thread before the next 100 ms poll, without repainting the bitmap.
+#[cfg(target_os = "windows")]
 struct ReorderHook(HWINEVENTHOOK);
+#[cfg(target_os = "windows")]
 impl ReorderHook {
     unsafe fn start() -> Option<Self> {
         let hook = SetWinEventHook(
@@ -72,6 +93,7 @@ impl ReorderHook {
         }
     }
 }
+#[cfg(target_os = "windows")]
 impl Drop for ReorderHook {
     fn drop(&mut self) {
         unsafe {
@@ -79,6 +101,7 @@ impl Drop for ReorderHook {
         }
     }
 }
+#[cfg(target_os = "windows")]
 unsafe extern "system" fn reordered(
     _: HWINEVENTHOOK,
     _: u32,
@@ -100,6 +123,7 @@ unsafe extern "system" fn reordered(
     });
 }
 
+#[cfg(target_os = "windows")]
 fn worker() -> mpsc::Receiver<Frame> {
     let (tx, rx) = mpsc::sync_channel(1);
     std::thread::spawn(move || unsafe {
@@ -117,6 +141,7 @@ fn worker() -> mpsc::Receiver<Frame> {
     });
     rx
 }
+#[cfg(target_os = "windows")]
 impl App {
     fn end(&self) -> f64 {
         paint::intro_end(self.delivery, &self.screens) as f64
@@ -291,6 +316,7 @@ impl App {
         }
     }
 }
+#[cfg(target_os = "windows")]
 unsafe extern "system" fn proc(win: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRESULT {
     if tray::handle(win, msg, wp, lp) {
         return LRESULT(0);
@@ -381,12 +407,14 @@ unsafe extern "system" fn proc(win: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> L
     }
     LRESULT(0)
 }
+#[cfg(target_os = "windows")]
 unsafe extern "system" fn layer_proc(w: HWND, m: u32, p: WPARAM, l: LPARAM) -> LRESULT {
     if m == WM_NCHITTEST {
         return LRESULT(HTTRANSPARENT as isize);
     }
     DefWindowProcW(w, m, p, l)
 }
+#[cfg(target_os = "windows")]
 unsafe fn run() -> Result<()> {
     let _ = SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
     let instance: HINSTANCE = GetModuleHandleW(None)?.into();
@@ -536,6 +564,7 @@ unsafe fn run() -> Result<()> {
 }
 fn main() {
     i18n::init();
+    #[cfg(target_os = "windows")]
     unsafe {
         if let Err(e) = run() {
             MessageBoxW(
@@ -546,4 +575,6 @@ fn main() {
             );
         }
     }
+    #[cfg(target_os = "macos")]
+    macos::main();
 }

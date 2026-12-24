@@ -1,3 +1,4 @@
+#[cfg(target_os = "windows")]
 use super::*;
 
 // Normalized measurements of the upper part of the visible icon.
@@ -20,8 +21,8 @@ impl Default for Crown {
     }
 }
 
-const N: usize = 32;
-fn measure(pixels: &[u32; N * N]) -> Option<Crown> {
+pub const N: usize = 32;
+pub fn measure(pixels: &[u32; N * N]) -> Option<Crown> {
     // Ignore shadows and thin protrusions. Sample a band below the first
     // substantial row so round icons have a useful supporting width.
     let solid = |x: usize, y: usize| pixels[y * N + x] >> 24 >= 128;
@@ -52,6 +53,7 @@ fn measure(pixels: &[u32; N * N]) -> Option<Crown> {
 }
 
 // The desktop is the Shell namespace root, so its child PIDLs are absolute.
+#[cfg(target_os = "windows")]
 unsafe fn read_icon(p: *const Common::ITEMIDLIST) -> Option<Crown> {
     let factory: IShellItemImageFactory = SHCreateItemFromIDList(p).ok()?;
     let side = N as i32;
@@ -100,8 +102,10 @@ unsafe fn read_icon(p: *const Common::ITEMIDLIST) -> Option<Crown> {
     result
 }
 
+#[cfg(target_os = "windows")]
 #[derive(Default)]
 pub struct Cache(HashMap<Vec<u8>, Option<Crown>>);
+#[cfg(target_os = "windows")]
 impl Cache {
     #[cfg(test)]
     pub fn measured(&self) -> usize {
@@ -111,6 +115,30 @@ impl Cache {
         let key = std::slice::from_raw_parts(p.cast::<u8>(), ILGetSize(Some(p)) as usize);
         let crown = previous.0.get(key).copied().unwrap_or_else(|| read_icon(p));
         self.0.insert(key.to_vec(), crown);
+        crown.unwrap_or_default()
+    }
+}
+
+#[cfg(target_os = "macos")]
+#[derive(Default)]
+pub struct Cache(std::collections::HashMap<String, Option<Crown>>);
+#[cfg(target_os = "macos")]
+impl Cache {
+    pub fn lookup(
+        &mut self,
+        previous: &Self,
+        key: &str,
+        loader: impl FnOnce(&str) -> Option<[u32; N * N]>,
+    ) -> Crown {
+        if key.is_empty() {
+            return Crown::default();
+        }
+        let crown = previous
+            .0
+            .get(key)
+            .copied()
+            .unwrap_or_else(|| loader(key).and_then(|px| measure(&px)));
+        self.0.insert(key.to_owned(), crown);
         crown.unwrap_or_default()
     }
 }

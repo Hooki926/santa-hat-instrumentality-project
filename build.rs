@@ -8,7 +8,12 @@ fn main() {
     println!("cargo:rerun-if-changed=assets");
     let out = PathBuf::from(env::var_os("OUT_DIR").unwrap());
     let svg = fs::read_to_string("assets/hat.svg").unwrap();
-    embed_icon(&out, &svg);
+    let target_os = env::var("CARGO_CFG_TARGET_OS").unwrap_or_default();
+    if target_os == "windows" {
+        embed_icon(&out, &svg);
+    } else if target_os == "macos" {
+        build_macos(&out, &svg);
+    }
     let sleigh = include_str!("assets/sleigh.svg");
     let panel = include_str!("assets/panel.svg").replace(
         "<!-- sleigh -->",
@@ -175,4 +180,69 @@ END
         "cargo:rustc-link-arg-bin=christmas_hat={}",
         out.join("app.res").display()
     );
+}
+
+fn build_macos(out: &std::path::Path, svg: &str) {
+    let full = usvg::Tree::from_str(svg, &Default::default()).unwrap();
+    let small = usvg::Tree::from_str(
+        &svg.replace("id=\"detail\"", "display=\"none\""),
+        &Default::default(),
+    )
+    .unwrap();
+    for (name, side, use_small) in [
+        ("tray-icon.png", 44u32, true),
+        ("app-icon.png", 256u32, false),
+    ] {
+        let mut pix = Pixmap::new(side, side).unwrap();
+        let scale = side as f32 / 200.;
+        let transform = Transform::from_row(scale, 0., 0., scale, 0., side as f32 / 8.);
+        resvg::render(
+            if use_small { &small } else { &full },
+            transform,
+            &mut pix.as_mut(),
+        );
+        pix.save_png(out.join(name)).unwrap();
+    }
+
+    println!("cargo:rerun-if-changed=src/macos/bridge.m");
+    let obj = out.join("macos_bridge.o");
+    let lib = out.join("libmacos_bridge.a");
+    let arch = match env::var("CARGO_CFG_TARGET_ARCH").as_deref() {
+        Ok("aarch64") => "arm64",
+        Ok("x86_64") => "x86_64",
+        _ => "arm64",
+    };
+    let status = std::process::Command::new("clang")
+        .args([
+            "-arch",
+            arch,
+            "-mmacosx-version-min=12.0",
+            "-fobjc-arc",
+            "-O2",
+            "-Wall",
+            "-Wextra",
+            "-Wno-unused-parameter",
+            "-c",
+            "src/macos/bridge.m",
+            "-o",
+        ])
+        .arg(&obj)
+        .status()
+        .expect("macOS clang required");
+    assert!(status.success(), "Objective-C compilation failed");
+
+    let _ = fs::remove_file(&lib);
+    let status = std::process::Command::new("ar")
+        .args(["rcs"])
+        .arg(&lib)
+        .arg(&obj)
+        .status()
+        .expect("macOS ar required");
+    assert!(status.success(), "Static archive creation failed");
+
+    println!("cargo:rustc-link-search=native={}", out.display());
+    println!("cargo:rustc-link-lib=static=macos_bridge");
+    for framework in ["Cocoa", "QuartzCore", "CoreGraphics", "ApplicationServices"] {
+        println!("cargo:rustc-link-lib=framework={framework}");
+    }
 }

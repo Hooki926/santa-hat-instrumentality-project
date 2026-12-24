@@ -198,7 +198,7 @@ impl PenguinCap {
         let (x, y, slope) = if self == Self::Gold {
             (111., 109., 0.)
         } else {
-            crate::paint::BRIMS[self as usize]
+            crate::art::BRIMS[self as usize]
         };
         let scale = match self {
             Self::Deer => 0.31,

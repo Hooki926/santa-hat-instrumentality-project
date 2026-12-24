@@ -1,4 +1,6 @@
 #![allow(unsafe_op_in_unsafe_fn)]
+#[cfg(target_os = "windows")]
+mod win {
 use windows::{
     Win32::{
         Foundation::*,
@@ -7,7 +9,7 @@ use windows::{
     },
     core::*,
 };
-fn main() -> Result<()> {
+pub fn main() -> Result<()> {
     unsafe {
         CoInitializeEx(None, COINIT_APARTMENTTHREADED).ok()?;
         for path in [
@@ -52,4 +54,15 @@ fn main() -> Result<()> {
         }
         Ok(())
     }
+}
+}
+
+#[cfg(target_os = "windows")]
+fn main() -> windows::core::Result<()> {
+    win::main()
+}
+
+#[cfg(not(target_os = "windows"))]
+fn main() {
+    eprintln!("inspect example is Windows-only");
 }

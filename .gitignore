@@ -12,3 +12,7 @@ r2.local.json
 # Windows Explorer metadata
 Thumbs.db
 Desktop.ini
+
+# macOS bundle artifacts & metadata
+/dist/
+.DS_Store

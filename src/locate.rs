@@ -1,49 +1,23 @@
 use super::*;
+pub use crate::art::Hat;
 use windows::Win32::{System::SystemServices::SFGAO_HIDDEN, UI::Controls::LVM_ISITEMVISIBLE};
 
-#[derive(Clone, Copy, Debug, PartialEq)]
-pub struct Hat {
-    pub x: i32,
-    pub y: i32,
-    pub width: i32,
-    pub tilt: f32,
-}
-impl Hat {
-    pub fn height(self) -> i32 {
-        self.width * 3 / 4
+fn hat_on_icon(x: i32, y: i32, size: i32, crown: fit::Crown) -> Hat {
+    let mut info = MONITORINFO {
+        cbSize: size_of::<MONITORINFO>() as _,
+        ..Default::default()
+    };
+    unsafe {
+        let m = MonitorFromPoint(
+            POINT {
+                x: x.saturating_add(size / 2),
+                y: y.saturating_add(size / 2),
+            },
+            MONITOR_DEFAULTTONEAREST,
+        );
+        let _ = GetMonitorInfoW(m, &mut info);
     }
-    fn on_icon(x: i32, y: i32, size: i32, crown: fit::Crown) -> Self {
-        let mut info = MONITORINFO {
-            cbSize: size_of::<MONITORINFO>() as _,
-            ..Default::default()
-        };
-        unsafe {
-            let m = MonitorFromPoint(
-                POINT {
-                    x: x.saturating_add(size / 2),
-                    y: y.saturating_add(size / 2),
-                },
-                MONITOR_DEFAULTTONEAREST,
-            );
-            let _ = GetMonitorInfoW(m, &mut info);
-        }
-        Self::fit(x, y, size, crown, info.rcMonitor.top)
-    }
-    fn fit(x: i32, y: i32, size: i32, crown: fit::Crown, screen_top: i32) -> Self {
-        let side = size as f32;
-        let cx = x as f32 + crown.center * side;
-        let brim = y as f32 + (crown.top + 0.09) * side;
-        let desired = side * (0.44 + 0.55 * crown.span);
-        // Shrink gradually where the monitor leaves little room above the icon.
-        let available = ((brim - screen_top as f32) / 0.5625).max(side * 0.61);
-        let width = desired.min(available).round().max(12.) as i32;
-        Self {
-            x: (cx - width as f32 * 0.5).round() as i32,
-            y: ((brim - (width * 3 / 4) as f32 * 0.75).round() as i32).max(screen_top),
-            width,
-            tilt: crown.tilt,
-        }
-    }
+    Hat::fit(x, y, size, crown, info.rcMonitor.top)
 }
 #[derive(Clone)]
 pub struct Group {
@@ -117,7 +91,7 @@ unsafe fn accessible_desktop() -> Result<Group> {
                 if size >= 16 && on_screen(x, r.top, size) {
                     group
                         .hats
-                        .push(Hat::on_icon(x, r.top, size, fit::Crown::default()));
+                        .push(hat_on_icon(x, r.top, size, fit::Crown::default()));
                 }
             }
             return Ok(group);
@@ -175,7 +149,7 @@ unsafe fn shell_desktop(cache: &mut fit::Cache) -> Result<Group> {
             && on_screen(x, y, size)
         {
             let crown = cache.lookup(&previous, p);
-            group.hats.push(Hat::on_icon(x, y, size, crown));
+            group.hats.push(hat_on_icon(x, y, size, crown));
         }
         CoTaskMemFree(Some(p.cast()));
     }
@@ -344,7 +318,7 @@ fn add_button(group: &mut Group, dock: bool, rect: RECT, area: RECT, horizontal:
             width,
         }
     } else {
-        Hat::on_icon(
+        hat_on_icon(
             cx - size / 2,
             y + (h - size) / 2,
             size,

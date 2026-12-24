@@ -31,7 +31,17 @@ impl Language {
 thread_local! { static LANGUAGE: Cell<Language> = Cell::default(); }
 
 fn preference() -> Option<PathBuf> {
-    Some(std::env::current_exe().ok()?.with_file_name("language.txt"))
+    #[cfg(target_os = "macos")]
+    {
+        let home = PathBuf::from(std::env::var_os("HOME")?);
+        let dir = home.join("Library/Application Support/ChristmasHat");
+        let _ = fs::create_dir_all(&dir);
+        Some(dir.join("language.txt"))
+    }
+    #[cfg(not(target_os = "macos"))]
+    {
+        Some(std::env::current_exe().ok()?.with_file_name("language.txt"))
+    }
 }
 
 pub fn init() {
@@ -50,6 +60,7 @@ pub fn switch() -> bool {
 // Each key requires both translations. Resolve keys on the UI thread.
 macro_rules! catalog {
     ($($key:ident: $zh:literal, $en:literal;)*) => {
+        #[allow(dead_code)]
         #[derive(Clone, Copy, Debug)]
         pub enum Msg { $($key,)* }
         fn translate(lang: Language, key: Msg) -> &'static str {
@@ -77,6 +88,7 @@ pub fn license() -> String {
 }
 
 // Explorer can report either title while the UI changes language.
+#[cfg_attr(not(target_os = "windows"), allow(dead_code))]
 pub fn titles() -> [&'static str; 2] {
     [Language::Zh, Language::En].map(|lang| translate(lang, Msg::Title))
 }
@@ -142,15 +154,30 @@ catalog! {
     Rollback: "新版启动失败，已还原旧版", "The new version failed to start. The previous version was restored.";
     UpdateFailed: "更新失败", "Update failed";
     Permissions: "请检查目录写入权限后重新启动。", "Check folder write permissions and restart.";
+    Dock: "程序坞", "Dock";
+    MenuBar: "菜单栏", "Menu bar";
+    DockDrift: "底部积雪", "Dock snow";
+    MacBackground: "关闭面板后仍在菜单栏运行", "Closing hides the panel";
+    MacHint: "点击菜单栏圣诞帽可打开或退出", "Click the menu bar hat for options";
+    MacTip: "圣诞帽 · 点击查看菜单", "Christmas Hat · Click for options";
+    GrantAccessibility: "授权辅助功能", "Grant Accessibility";
+    AccessibilityHint: "授权辅助功能后可为桌面图标和程序坞戴帽", "Grant Accessibility for Desktop & Dock hats";
+    AccessibilityGranted: "辅助功能已授权", "Accessibility enabled";
+    MacPortNote: "macOS Fork 适配版（上游：biexiaozhi/santa-hat-instrumentality-project）", "macOS Fork (upstream: biexiaozhi/santa-hat-instrumentality-project)";
 }
 
 #[test]
 fn language_round_trip() {
-    let exe = std::env::current_exe().unwrap();
-    assert_eq!(
-        preference().unwrap(),
-        exe.parent().unwrap().join("language.txt")
-    );
+    #[cfg(not(target_os = "macos"))]
+    {
+        let exe = std::env::current_exe().unwrap();
+        assert_eq!(
+            preference().unwrap(),
+            exe.parent().unwrap().join("language.txt")
+        );
+    }
+    #[cfg(target_os = "macos")]
+    assert!(preference().unwrap().ends_with("ChristmasHat/language.txt"));
     for lang in [Language::Zh, Language::En] {
         assert_eq!(Language::parse(lang.code()), lang);
         assert_eq!(lang.next().next(), lang);

@@ -1,30 +1,51 @@
-# 🎅 圣诞帽
+# 🎅 圣诞帽（macOS 适配 Fork 版）
 
 **简体中文** | [English](./README.en.md)
 
+> **Fork 声明**：本仓库基于原作者 **别小枝** 的 [biexiaozhi/santa-hat-instrumentality-project](https://github.com/biexiaozhi/santa-hat-instrumentality-project) Fork 而来，新增原生 **macOS** 版本支持（同时完整保留原 Windows 版本代码与所有原创素材）。遵循原项目的[非商业使用许可协议](./LICENSE)，仅供非商业用途使用。
+
 或许每个生物都需要一顶圣诞帽，甚至他只是一个图标~
 
-~~由于我没有 MAC，所以目前只有 windows 版本~~
+## macOS 版本下载、使用与构建
 
-🎄 现在 Mac 用户也可以给图标戴上圣诞帽啦！
+支持 macOS 12.0+（Apple Silicon & Intel）：
 
-感谢 [@m2zy1](https://github.com/m2zy1) 将本项目移植到了 macOS ❤️
+- **直接下载安装包**：前往 [Releases 页面](https://github.com/Hooki926/santa-hat-instrumentality-project/releases) 下载最新的 `.dmg` 或 `.zip`，拖入 `应用程序` 即可运行。
+- **从源码构建**：
 
-- 🍎 **macOS**：[ChristmasHat](https://github.com/m2zy1/ChristmasHat)（社区移植版） · [下载最新版](https://github.com/m2zy1/ChristmasHat/releases/latest)
+```bash
+# 直接构建并运行
+cargo run --release
 
-点击面板状态栏右侧的 **English** 或 **简体中文** 即可切换语言。默认使用简体中文，选择会保存到程序同目录的 `language.txt`。
+# 打包为可双击运行的 macOS .app / .zip / .dmg（输出至 dist/）
+./bundle_macos.sh
+open "dist/Christmas Hat.app"
+```
+
+- **装饰区域**：桌面图标（Finder 辅助功能）、程序坞 Dock（辅助功能）、顶部菜单栏右侧图标（无需权限即可生效）。
+- **动画效果**：圣诞老人发帽、Core Animation GPU 硬件合成全局飘雪、程序坞/屏幕底部积雪、企鹅滑冰（11 款帽子含稀有金帽、前空翻、肚皮滑行与丢帽追帽）。
+- **权限说明**：首次为桌面图标和程序坞戴帽时，点击面板中的 **授权辅助功能**，在「系统设置 → 隐私与安全性 → 辅助功能」中勾选 `Christmas Hat` 即可实时生效；如果系统提示来自未识别开发者，请在「系统设置 → 隐私与安全性」中点击 **仍要打开**。
+- **语言设置**：点击面板状态栏右侧的 **English** 或 **简体中文** 即可切换语言。Windows 保存在程序同目录的 `language.txt`，macOS 保存在 `~/Library/Application Support/ChristmasHat/language.txt`。
+
+## 相对原版的修改说明
+
+按原许可协议要求，本 Fork 相对上游 `biexiaozhi/santa-hat-instrumentality-project` 所做修改如下：
+
+1. 将跨平台共享的帽檐几何、精灵渲染与多屏圣诞老人航线逻辑抽离至 `src/art.rs`，并将 Windows 平台依赖限定在 `cfg(target_os = "windows")`。
+2. 新增 `src/macos/`（Rust + Objective-C Cocoa/QuartzCore/CoreGraphics/Accessibility 桥接），实现原生 macOS 桌面图标/程序坞/菜单栏定位、无边框点击穿透覆盖层、Core Animation 硬件飘雪、底部积雪、滑冰企鹅、菜单栏常驻与原生控制面板。
+3. 更新 `build.rs` 以支持 macOS 图标生成与静态桥接编译，并新增 `bundle_macos.sh` 用于打包 `.app` / `.zip` / `.dmg`。
 
 # 技术栈
 
 Rust（2024 Edition）负责定位图标、计算动画和绘制桌面特效。
 
-| 用途 | 技术 |
-| --- | --- |
-| 图标定位 | 通过 `windows` 调用 Windows Shell、MSAA 和 UI Automation，获取桌面、任务栏和托盘图标的位置 |
-| 素材绘制 | 构建时用 `resvg` 把 SVG 渲染成位图并嵌入程序，运行时用 `tiny-skia` 缩放、旋转和绘制帽子 |
-| 桌面叠加 | Win32 分层窗口配合 GDI 位图，按像素透明度合成画面 |
-| 全局飘雪 | 优先用 Direct3D 11 和 DirectComposition 播放动画，硬件合成不可用时切换到软件绘制 |
-| 软件更新 | `semver` 比较版本，`serde_json` 解析清单，`ring` 验证签名，`sha2` 校验下载文件 |
+| 用途 | Windows | macOS |
+| --- | --- | --- |
+| 图标定位 | `windows` 调用 Shell (`IFolderView2`)、MSAA 和 UI Automation | Accessibility (`AXUIElement`) 定位 Finder 桌面与 Dock，`CGWindowList` 定位菜单栏图标，`NSWorkspace` 读取 32×32 轮廓 |
+| 素材绘制 | 构建时 `resvg` 渲染 SVG，运行时 `tiny-skia` 缩放、旋转与绘制 | 与 Windows 共享同一套 `resvg` + `tiny-skia` 核心（原生支持 Retina 2x 渲染） |
+| 桌面叠加 | Win32 分层窗口 + GDI 位图 | 无边框点击穿透 `NSWindow` + `CALayer`（桌面帽位于桌面图标层之上、普通窗口之下） |
+| 全局飘雪 | Direct3D 11 + DirectComposition（不可用时软件回退） | Core Animation (`CALayer` + `CABasicAnimation`/`CAKeyframeAnimation`) 硬件合成 |
+| 软件更新 | `semver` + `serde_json` + `ring` + `sha2` | 菜单栏常驻应用（`NSStatusItem`） |
 
 ## 怎么给图标戴帽子？
 

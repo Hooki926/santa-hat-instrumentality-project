@@ -1,24 +1,51 @@
-# 🎅 Santa Hats for Every Icon
+# 🎅 Santa Hats for Every Icon (macOS Fork)
 
 [简体中文](./README.md) | **English**
 
+> **Fork Notice**: This repository is a **macOS fork** of [biexiaozhi/santa-hat-instrumentality-project](https://github.com/biexiaozhi/santa-hat-instrumentality-project) by original author **别小枝 (biexiaozhi)**. It adds native macOS support while keeping the Windows implementation and original assets intact, under the original [Non-Commercial License Agreement](./LICENSE).
+
 Maybe every creature deserves a Santa hat, even if it’s just an icon.
 
-I don’t have a Mac, so the app is Windows-only for now.
+## macOS download, build & usage
 
-Click **English** or **简体中文** on the right side of the status bar to switch languages. The app defaults to Simplified Chinese and saves your choice in `language.txt` next to the executable.
+Supports macOS 12.0+ (Apple Silicon & Intel):
+
+- **Prebuilt release**: Download the latest `.dmg` or `.zip` from [GitHub Releases](https://github.com/Hooki926/santa-hat-instrumentality-project/releases) and drag `Christmas Hat.app` to Applications.
+- **Build from source**:
+
+```bash
+# Build and run directly
+cargo run --release
+
+# Build clickable macOS .app / .zip / .dmg (outputs under dist/)
+./bundle_macos.sh
+open "dist/Christmas Hat.app"
+```
+
+- **Decorated areas**: Desktop icons (Finder via Accessibility), Dock icons (via Accessibility), and top-right Menu Bar icons (works immediately without extra permissions).
+- **Effects**: Santa sleigh hat delivery, GPU-composited snowfall via Core Animation, Dock / bottom-edge snowbank, and skating penguin (all 11 caps including rare Gold, front-flips, belly slides, and cap chases).
+- **Permissions**: Click **Grant Accessibility** in the control panel and enable `Christmas Hat` in System Settings → Privacy & Security → Accessibility to decorate Desktop and Dock icons. If Gatekeeper warns about an unsigned app, click **Open Anyway** in System Settings → Privacy & Security.
+- **Language**: Click **English** or **简体中文** on the right side of the status bar. Windows saves the choice in `language.txt` next to the executable; macOS saves it in `~/Library/Application Support/ChristmasHat/language.txt`.
+
+## Changes from upstream
+
+Per the license requirement to identify changes made in modified copies:
+
+1. Extracted shared brim geometry, sprite rasterization, and multi-display Santa flight itinerary logic into `src/art.rs`, and scoped Windows dependencies under `cfg(target_os = "windows")`.
+2. Added `src/macos/` (Rust + Objective-C Cocoa/QuartzCore/CoreGraphics/Accessibility bridge) implementing Desktop/Dock/Menu Bar icon detection, click-through overlay windows, Core Animation GPU snowfall, snowbank, skating penguin, Menu Bar status item, and native control panel.
+3. Updated `build.rs` for macOS icon generation & bridge compilation, and added `bundle_macos.sh` to package `.app`, `.zip`, and `.dmg` artifacts.
 
 # Tech stack
 
 The app uses Rust (2024 Edition) to locate icons, calculate animations, and draw desktop effects.
 
-| Task | Technology |
-| --- | --- |
-| Finding icons | The `windows` crate provides access to the Windows Shell, MSAA, and UI Automation to locate icons on the desktop, taskbar, and system tray. |
-| Drawing hats | At build time, `resvg` renders SVGs into bitmaps that are embedded in the executable. At runtime, `tiny-skia` scales, rotates, and draws the hats. |
-| Desktop overlays | Win32 layered windows and GDI bitmaps provide per-pixel alpha blending. |
-| Snowfall across all screens | Direct3D 11 and DirectComposition animate the snow, with software rendering as a fallback when hardware compositing is unavailable. |
-| Software updates | `semver` compares versions, `serde_json` parses the update manifest, `ring` verifies signatures, and `sha2` checks downloaded files against their hashes. |
+| Task | Windows | macOS |
+| --- | --- | --- |
+| Finding icons | `windows` crate (Shell `IFolderView2`, MSAA, UI Automation) | Accessibility (`AXUIElement`) for Finder Desktop & Dock, `CGWindowList` for Menu Bar items, `NSWorkspace` for 32×32 icon crowns |
+| Drawing hats | `resvg` at build time + `tiny-skia` at runtime | Shared `resvg` + `tiny-skia` core with native Retina 2x rendering |
+| Desktop overlays | Win32 layered windows + GDI bitmaps | Click-through borderless `NSWindow` + `CALayer` (desktop hats sit above desktop icons and behind normal app windows) |
+| Snowfall across all screens | Direct3D 11 + DirectComposition (software fallback) | Core Animation (`CALayer` + `CABasicAnimation`/`CAKeyframeAnimation`) GPU compositing |
+| Software updates / Tray | `semver` + `serde_json` + `ring` + `sha2` | Native Menu Bar app (`NSStatusItem`) |
 
 ## How do you put a hat on an icon?
 
