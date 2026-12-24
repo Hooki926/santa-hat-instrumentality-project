@@ -69,4 +69,10 @@ Rust（2024 Edition）负责定位图标、计算动画和绘制桌面特效。
 
 开场动画通过 `DwmFlush` 跟随桌面合成节奏。硬件合成可用时，Windows 负责持续播放飘雪动画，应用无需逐帧重绘整屏。上表未包含实测帧率、CPU 占用或内存占用。
 
+## 贡献者（Contributors）
+
+- **[@biexiaozhi](https://github.com/biexiaozhi)（别小枝）** — 原项目作者（Windows 版本、核心动画与渲染引擎、全部原创 SVG 素材）
+- **Antigravity（Google DeepMind）** — macOS 原生适配开发（Rust + Cocoa / Core Animation / Accessibility 桥接与 Universal Binary 打包）
+- **[@Hooki926](https://github.com/Hooki926)（Hooki）** — macOS Fork 发起、测试验证与发布维护
+
 在 **关于** 中可查看作者别小枝的 Bilibili 主页和[非商业使用许可协议](./LICENSE)。未经事先书面许可，禁止商用。

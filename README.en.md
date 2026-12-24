@@ -69,4 +69,10 @@ Once the hats settle, the app reuses the last bitmap until the icon layout, disp
 
 The opening animation uses `DwmFlush` to stay in sync with the desktop compositor. When hardware compositing is available, Windows keeps the snow falling without the app having to redraw the entire screen every frame. The table does not include measured frame rates, CPU usage, or memory usage.
 
+## Contributors
+
+- **[@biexiaozhi](https://github.com/biexiaozhi) (别小枝)** — Original author (Windows version, core animation & rendering engine, all original SVG assets)
+- **Antigravity (Google DeepMind)** — Native macOS port (Rust + Cocoa / Core Animation / Accessibility bridge & Universal Binary packaging)
+- **[@Hooki926](https://github.com/Hooki926) (Hooki)** — macOS fork initiator, testing & release maintenance
+
 Open **About** for the author’s Bilibili profile and the [Non-Commercial License Agreement](./LICENSE). Commercial use requires prior written permission.
