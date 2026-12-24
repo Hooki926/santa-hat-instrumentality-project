@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="150" viewBox="0 0 200 150">
+ <defs>
+  <linearGradient id="satin" x1="0" y1="0" x2=".85" y2=".6">
+   <stop stop-color="#fff8ac"/><stop offset=".31" stop-color="#ffce30"/>
+   <stop offset=".52" stop-color="#fff48c"/><stop offset=".8" stop-color="#ffb507"/><stop offset="1" stop-color="#df7410"/>
+  </linearGradient>
+  <linearGradient id="fur" x2="0" y2="1"><stop stop-color="white"/><stop offset=".65" stop-color="#fff6d1"/><stop offset="1" stop-color="#f6b84e"/></linearGradient>
+ </defs>
+ <g stroke-linejoin="round" stroke="#a45110" stroke-width="4">
+  <path fill="url(#satin)" d="M22 74Q34 -13 109 12Q153 22 181 108L44 105Q72 71 68 45Q48 47 32 82Z"/>
+  <path fill="#b8580c" stroke="none" d="M68 45Q81 37 93 51Q74 48 78 75L52 93Q66 69 68 45"/>
+  <path fill="url(#fur)" d="M40 98Q112 70 180 98Q199 116 181 137Q112 111 43 136Q21 121 40 98"/>
+  <circle cx="25" cy="79" r="22" fill="url(#fur)"/>
+  <path fill="#fffbc8" stroke="#dc8411" d="M109 21L118 42L139 48L120 60L116 82L100 65L79 68L90 48L80 30L102 37Z"/>
+  <path fill="#f6324a" d="M111 90L129 107L111 127L93 107Z"/>
+  <path fill="white" stroke="none" d="M108 97L113 104L105 110L102 104Z"/>
+ </g>
+</svg>

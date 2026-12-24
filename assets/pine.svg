@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="150" viewBox="0 0 200 150">
+  <defs>
+    <radialGradient id="cap" cx=".38" cy=".22" r=".82">
+      <stop stop-color="#9bfa83"/><stop offset=".55" stop-color="#16bb76"/><stop offset="1" stop-color="#075643"/>
+    </radialGradient>
+    <linearGradient id="fur" x2=".08" y2="1">
+      <stop stop-color="#fff"/><stop offset=".52" stop-color="#fff9ed"/><stop offset="1" stop-color="#b1c6ed"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#075643" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="url(#cap)" d="M100 13L36 68L61 65L15 104L43 100L7 127H193L157 100L185 104L139 65L164 68Z"/>
+    <path fill="none" stroke="#fff7d5" stroke-width="9" d="M53 64Q107 81 144 52M36 96Q98 104 156 81"/>
+    <path transform="translate(0 5) scale(1 .99)" fill="url(#fur)" d="M12 115Q12 99 28 98Q100 85 172 98Q188 99 188 115L186 131Q185 147 168 144Q100 133 32 144Q15 147 14 131Z"/>
+    <path fill="#ffe25a" stroke="#bd6017" d="M100 4L109 21L129 24L114 38L118 58L100 48L82 58L86 38L71 24L91 21Z"/><g fill="#ff3747" stroke="#9f1031">
+    <circle cx="74" cy="74" r="11"/>
+    <circle cx="133" cy="96" r="12"/></g>
+  </g>
+</svg>

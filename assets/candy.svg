@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="150" viewBox="0 0 200 150">
+  <defs>
+    <radialGradient id="cap" cx=".38" cy=".22" r=".82">
+      <stop stop-color="#ff735a"/><stop offset=".55" stop-color="#f92446"/><stop offset="1" stop-color="#a60937"/>
+    </radialGradient>
+    <linearGradient id="fur" x2=".08" y2="1">
+      <stop stop-color="#fff"/><stop offset=".52" stop-color="#fff9ed"/><stop offset="1" stop-color="#b1c6ed"/>
+    </linearGradient>
+    <radialGradient id="gold" cx=".34" cy=".25" r=".75">
+      <stop stop-color="#fff9a8"/><stop offset=".55" stop-color="#ffbf34"/><stop offset="1" stop-color="#e86a17"/>
+    </radialGradient>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path fill="url(#cap)" stroke="#961638" stroke-width="4" d="M27 71Q29 4 91 5Q140 6 183 104L51 104Q72 61 70 36Q53 35 45 74Z"/>
+    <path fill="#fff8df" d="M31 44Q35 28 44 21Q53 17 65 37Q56 39 52 48Q42 38 31 44M70 9Q85 3 104 9Q112 46 61 79L69 47Q84 29 70 9M128 22Q138 32 145 44Q129 76 98 94L71 91Q119 61 128 22M159 62L170 80L150 99L122 96Z"/>
+    <path fill="#a81939" opacity=".45" d="M70 36Q93 40 99 61Q87 48 79 55L65 90L53 99Z"/>
+    <circle fill="url(#fur)" stroke="#82527a" stroke-width="3" cx="29" cy="72" r="25"/>
+    <path fill="url(#fur)" stroke="#795374" stroke-width="4" d="M45 98Q48 79 71 83Q130 73 180 99Q202 109 190 132Q184 150 158 141Q112 124 60 132Q33 131 45 98Z"/>
+    <path fill="#139354" stroke="#06583e" stroke-width="3" d="M148 109Q124 114 108 91L120 90L116 77Q139 78 148 103Q146 80 167 71L166 83L180 84Q174 102 148 109Z"/>
+    <g fill="#f92b39" stroke="#a51432" stroke-width="2"><circle cx="137" cy="107" r="10"/><circle cx="156" cy="104" r="10"/><circle cx="148" cy="119" r="10"/></g>
+  </g>
+</svg>

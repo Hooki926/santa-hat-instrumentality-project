@@ -1,0 +1,14 @@
+# Rust build artifacts
+/target/
+/*.exe
+/*.pdb
+/*.previous-*.bak
+**/*.rs.bk
+
+# Local maintainer files
+/AGENTS.md
+r2.local.json
+
+# Windows Explorer metadata
+Thumbs.db
+Desktop.ini

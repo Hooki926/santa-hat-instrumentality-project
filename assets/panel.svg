@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="448" height="120" viewBox="0 0 448 120">
+ <defs>
+  <linearGradient id="sky" x2=".3" y2="1"><stop stop-color="#10263d"/><stop offset="1" stop-color="#285675"/></linearGradient>
+  <path id="pine" d="M0 0L-6 14H-3L-10 26H-6L-14 39H14L6 26H10L3 14H6Z"/>
+  <path id="spark" d="M0 -5L1 -1L4 0L1 1L0 5L-1 1L-4 0L-1 -1Z" fill="#ffe6aa"/>
+ </defs>
+ <rect width="448" height="120" fill="url(#sky)"/>
+ <circle cx="373" cy="42" r="35" fill="#ffedbe" opacity=".1"/>
+ <circle cx="373" cy="42" r="29" fill="#fff1ca"/>
+ <g fill="white" opacity=".82">
+  <circle cx="16" cy="24" r="1"/><circle cx="81" cy="13" r="1.4"/><circle cx="131" cy="86" r="1"/>
+  <circle cx="178" cy="30" r="1.5"/><circle cx="206" cy="66" r="1"/><circle cx="223" cy="12" r="1"/>
+  <circle cx="301" cy="34" r="1.3"/><circle cx="342" cy="12" r="1"/><circle cx="435" cy="52" r="1.6"/>
+  <circle cx="325" cy="82" r="1"/><circle cx="267" cy="96" r="1.3"/><circle cx="62" cy="93" r="1"/>
+ </g>
+ <use xlink:href="#spark" x="143" y="18"/><use xlink:href="#spark" x="182" y="74"/>
+ <use xlink:href="#spark" x="274" y="19"/><use xlink:href="#spark" x="419" y="18"/>
+ <path fill="#7da6bf" d="M0 95Q60 112 151 98T290 102Q383 84 448 94V120H0Z"/>
+ <g fill="#16374c">
+  <use xlink:href="#pine" transform="translate(12 74) scale(.8)"/><use xlink:href="#pine" transform="translate(30 88) scale(.5)"/>
+  <use xlink:href="#pine" transform="translate(402 75) scale(.8)"/><use xlink:href="#pine" transform="translate(425 54) scale(1.3)"/>
+  <use xlink:href="#pine" transform="translate(445 70)"/>
+ </g>
+ <path fill="#daeaf3" d="M0 107Q87 109 152 102T300 107Q412 89 448 96V120H0Z"/>
+ <path fill="white" d="M0 102Q98 119 212 109T359 108Q411 111 448 102V120H0Z"/>
+ <g transform="translate(210 27) rotate(-7 107 39) scale(.72)"><!-- sleigh --></g>
+</svg>

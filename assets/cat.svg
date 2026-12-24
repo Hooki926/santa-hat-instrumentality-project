@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="150" viewBox="0 0 200 150">
+  <defs>
+    <radialGradient id="cap" cx=".38" cy=".22" r=".82">
+      <stop stop-color="#ffd568"/><stop offset=".55" stop-color="#ff8727"/><stop offset="1" stop-color="#88351e"/>
+    </radialGradient>
+    <linearGradient id="fur" x2=".08" y2="1">
+      <stop stop-color="#fff"/><stop offset=".52" stop-color="#fff9ed"/><stop offset="1" stop-color="#b1c6ed"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#88351e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="url(#cap)" d="M20 97Q3 -3 24 6L89 43Z"/>
+    <path fill="#ff9287" stroke="none" d="M31 72L26 23L64 48Z"/>
+    <g transform="translate(200 0) scale(-1 1)">
+    <path fill="url(#cap)" d="M20 97Q3 -3 24 6L89 43Z"/>
+    <path fill="#ff9287" stroke="none" d="M31 72L26 23L64 48Z"/></g>
+    <path fill="url(#cap)" d="M20 109Q25 36 100 34Q175 36 180 109Z"/>
+    <path fill="#b84820" stroke="none" d="M73 40L88 37Q89 89 73 40M92 37H108Q100 97 92 37M112 37L127 40Q111 89 112 37"/>
+    <path fill="url(#fur)" d="M12 115Q12 99 28 98Q100 85 172 98Q188 99 188 115L186 131Q185 147 168 144Q100 133 32 144Q15 147 14 131Z"/><ellipse fill="#502033" stroke="none" cx="63" cy="119" rx="7" ry="11"/>
+    <g transform="translate(200 0) scale(-1 1)"><ellipse fill="#502033" stroke="none" cx="63" cy="119" rx="7" ry="11"/></g>
+    <path fill="none" stroke="#502033" stroke-width="5" d="M85 119Q92 133 100 118Q108 133 115 119"/>
+  </g>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="150" viewBox="0 0 200 150">
+  <defs>
+    <radialGradient id="velvet" cx=".43" cy=".27" r=".7">
+      <stop stop-color="#ff6651"/><stop offset=".44" stop-color="#fc2636"/>
+      <stop offset=".78" stop-color="#d90932"/><stop offset="1" stop-color="#940f32"/>
+    </radialGradient>
+    <linearGradient id="fold" x2=".9" y2=".35">
+      <stop stop-color="#ff4041"/><stop offset="1" stop-color="#8c0023"/>
+    </linearGradient>
+    <linearGradient id="fur" x1=".46" y1="0" x2=".4" y2="1">
+      <stop stop-color="white"/><stop offset=".47" stop-color="#fffdf5"/>
+      <stop offset=".8" stop-color="#e0e7fa"/><stop offset="1" stop-color="#acb8df"/>
+    </linearGradient>
+    <radialGradient id="snow" cx=".36" cy=".26" r=".74">
+      <stop stop-color="white"/><stop offset=".53" stop-color="#fffdf7"/><stop offset=".84" stop-color="#dae3ff"/><stop offset="1" stop-color="#a3b4df"/>
+    </radialGradient>
+  </defs>
+  <!-- Folded velvet crown -->
+  <path fill="url(#velvet)" stroke="#91152c" stroke-width="3.5" stroke-linejoin="round"
+    d="M19 73 Q26 33 60 14 C107 -13 156 18 183 111 L51 102 Q68 73 68 42 Q54 49 36 79 Z"/>
+  <path fill="url(#fold)" d="M22 68 Q36 39 60 32 Q82 26 91 37 Q68 26 35 77 Z"/>
+  <path fill="#ae002a" d="M69 39 Q82 34 99 50 Q82 41 80 54 Q76 72 56 92 Q68 68 69 39"/>
+  <path fill="#ffada0" opacity=".68" d="M47 30 Q84 -6 122 18 Q89 7 47 30"/>
+  <path fill="#ab032b" opacity=".6" d="M125 78 Q150 78 147 56 Q165 77 171 99 Q125 79 77 86 Q101 78 125 78"/>
+  <g id="detail">
+    <path fill="#ff836e" opacity=".7" d="M78 74 Q103 53 135 72 Q109 63 78 74"/>
+    <path fill="#ffcc50" stroke="#ffec95" stroke-width="2" stroke-linejoin="round" d="M119 27 L123 38 L134 40 L125 47 L126 58 L117 52 L106 56 L110 45 L103 36 L114 37 Z"/>
+    <path fill="#fff9c9" d="M119 27 L119 43 L104 36 L114 37 Z"/>
+    <path fill="#fff6b7" d="M91 16 Q92 23 99 24 Q92 25 91 32 Q90 25 83 24 Q90 23 91 16 M142 57 Q143 63 149 64 Q143 65 142 71 Q141 65 135 64 Q141 63 142 57"/>
+  </g>
+  <!-- Curved, scalloped cuff -->
+  <path fill="url(#fur)" stroke="#64638a" stroke-width="3" stroke-linejoin="round"
+    d="M43 92 Q44 80 57 80 Q64 73 77 76 Q88 71 102 76 Q114 73 127 79 Q141 77 151 85 Q166 83 175 95 Q189 96 191 109 Q201 118 194 130 Q193 143 180 144 Q170 150 159 140 Q150 141 143 134 Q131 136 123 129 Q109 132 99 126 Q88 130 76 126 Q65 132 54 127 Q41 129 38 115 Q31 103 43 92Z"/>
+  <path fill="#afbfdf" opacity=".58" d="M40 106 Q44 120 59 117 Q68 122 79 117 Q94 121 102 117 Q111 124 125 120 Q138 128 146 126 Q158 136 164 133 Q185 143 193 117 Q195 139 180 142 Q168 147 160 138 Q150 139 144 132 Q131 134 123 127 Q110 130 99 124 Q88 128 76 124 Q65 130 54 125 Q40 127 40 106"/>
+  <path fill="url(#snow)" stroke="#64638a" stroke-width="3" d="M8 69 Q8 58 19 57 Q27 50 36 56 Q47 55 50 66 Q60 74 53 83 Q54 94 43 97 Q36 106 25 101 Q14 104 10 94 Q0 90 5 80 Q0 73 8 69 Z"/>
+  <path fill="white" d="M12 76 Q11 63 24 62 Q34 56 41 65 Q30 62 26 69 Q16 66 12 76"/>
+</svg>
