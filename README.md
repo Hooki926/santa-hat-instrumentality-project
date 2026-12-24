@@ -10,6 +10,8 @@
 
 感谢 [@m2zy1](https://github.com/m2zy1) 将本项目移植到了 macOS ❤️
 
+- 🍎 **macOS**：[ChristmasHat](https://github.com/m2zy1/ChristmasHat)（社区移植版） · [下载最新版](https://github.com/m2zy1/ChristmasHat/releases/latest)
+
 点击面板状态栏右侧的 **English** 或 **简体中文** 即可切换语言。默认使用简体中文，选择会保存到程序同目录的 `language.txt`。
 
 # 技术栈
